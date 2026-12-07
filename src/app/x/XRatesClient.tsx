@@ -5,7 +5,7 @@ import { ArrowUpRight, Mail, Megaphone } from "lucide-react";
 import { XIcon } from "@/components/icons";
 import { fadeUp, stagger, trackSpotlight } from "@/components/Section";
 import { ADD_ONS, COMBOS, CORE, RATES, X_PROFILE, comboPrice, usd, type RateId } from "@/lib/x-rates";
-import { ME_EMAIL } from "@/lib/site";
+import { EMAIL } from "@/lib/site";
 
 /** mailto: with the package already filled in, so a booking is one click and a few blanks. */
 const bookHref = (pkg: string, price: number) => {
@@ -20,7 +20,7 @@ const bookHref = (pkg: string, price: number) => {
     "Preferred date:",
     "",
   ].join("\n");
-  return `mailto:${ME_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
 
 const steps = [
@@ -248,7 +248,7 @@ export default function XRatesClient() {
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
               <a
-                href={`mailto:${ME_EMAIL}?subject=${encodeURIComponent("Sponsored post on X")}`}
+                href={`mailto:${EMAIL}?subject=${encodeURIComponent("Sponsored post on X")}`}
                 className="group flex items-center gap-4 bg-canvas px-5 py-4 transition-colors hover:bg-canvas-soft"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-hairline text-mute transition-colors group-hover:text-ink-light">
@@ -256,7 +256,7 @@ export default function XRatesClient() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-mono text-[10px] uppercase tracking-wider text-mute">Email</span>
-                  <span className="block truncate text-sm text-ink-light">{ME_EMAIL}</span>
+                  <span className="block truncate text-sm text-ink-light">{EMAIL}</span>
                 </span>
                 <ArrowUpRight size={14} className="shrink-0 text-mute transition-colors group-hover:text-accent" aria-hidden="true" />
               </a>

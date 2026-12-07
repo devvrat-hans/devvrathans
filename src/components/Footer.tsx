@@ -6,13 +6,16 @@ import { usePathname } from "next/navigation";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { GithubIcon, LinkedinIcon, LogoMark, XIcon } from "./icons";
 import { useSide } from "./useSide";
-import { ME_SECTIONS, SECTIONS, SOCIALS } from "@/lib/site";
+import { EMAIL, ME_SECTIONS, SECTIONS, SOCIALS } from "@/lib/site";
 import { ABACK } from "@/lib/aback";
 import AbackLinks from "./AbackLinks";
 
 export default function Footer() {
   const pathname = usePathname() || "/";
-  const { side, href: home, email } = useSide();
+  const { side, href: home, email: sideEmail } = useSide();
+  // /x sponsorship enquiries go to the portfolio inbox, unlike the rest of the real-me side.
+  const onX = pathname === "/x" || pathname.startsWith("/x/");
+  const email = onX ? EMAIL : sideEmail;
   // Section anchors resolve against the side's home page, wherever the footer is rendered.
   const onHome = pathname === home || pathname === `${home}/`;
   const prefix = onHome ? "" : home === "/" ? "/" : `${home}/`;

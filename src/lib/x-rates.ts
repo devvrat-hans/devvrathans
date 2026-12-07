@@ -24,12 +24,12 @@ export interface Rate {
 }
 
 export const RATES: Record<RateId, Rate> = {
-  post: { name: "Direct Post", detail: "Your product in its own post, with or without a link", price: 20 },
-  quote: { name: "Plain Quote", detail: "I quote your post, plus a like and a comment on the original", price: 15 },
-  repost: { name: "Plain Repost", detail: "A repost, plus a like and a comment on the original", price: 8 },
-  comment: { name: "Just a Comment", short: "Comment", detail: "A thoughtful comment on your post", price: 3 },
+  post: { name: "Direct Post", detail: "Your product in its own post, with or without a link", price: 5 },
+  quote: { name: "Plain Quote", detail: "I quote your post, plus a like and a comment on the original", price: 5 },
+  repost: { name: "Plain Repost", detail: "A repost, plus a like and a comment on the original", price: 5 },
+  comment: { name: "Just a Comment", short: "Comment", detail: "A thoughtful comment on your post", price: 5 },
   pin: { name: "Pin the Post or Quote", short: "Pin", detail: "Pinned to the top of my profile", price: 5, per: "24h" },
-  bio: { name: "Link in Bio", detail: "Your link in my X bio", price: 8, per: "24h" },
+  bio: { name: "Link in Bio", detail: "Your link in my X bio", price: 5, per: "24h" },
 };
 
 export const CORE: RateId[] = ["post", "quote", "repost", "comment"];
