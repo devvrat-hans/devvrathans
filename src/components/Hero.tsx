@@ -52,7 +52,7 @@ export default function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-canvas to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-16">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-12 sm:py-16">
         {/* Meta row */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -81,7 +81,7 @@ export default function Hero() {
           Devvrat Hans<span className="text-accent">.</span>
         </motion.h1>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end">
+        <div className="mt-8 grid gap-8 sm:mt-10 sm:gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -96,7 +96,7 @@ export default function Hero() {
             <p className="mt-4 text-sm text-mute">B.Tech Computer Science &amp; Engineering · IIT Gandhinagar</p>
             <ul className="mt-6 flex flex-wrap gap-2" aria-label="Focus areas">
               {focusAreas.map((f) => (
-                <li key={f} className="border border-hairline bg-canvas/60 px-2.5 py-1 font-mono text-[11px] text-body backdrop-blur">
+                <li key={f} className="border border-hairline bg-canvas/60 px-2.5 py-1 font-mono text-xs text-body backdrop-blur">
                   {f}
                 </li>
               ))}
@@ -109,17 +109,17 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.26, ease }}
             className="flex flex-col gap-4 lg:items-end"
           >
-            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+            <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto">
               <a
                 href="#projects"
-                className="group inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap bg-primary px-6 text-sm font-medium text-on-primary transition-colors hover:bg-accent hover:text-on-accent"
+                className="group inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap bg-primary px-4 text-sm sm:px-6 font-medium text-on-primary transition-colors hover:bg-accent hover:text-on-accent"
               >
                 View my work
                 <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
               <a
                 href="#contact"
-                className="inline-flex h-12 items-center justify-center whitespace-nowrap border border-hairline-strong bg-canvas/60 px-6 text-sm font-medium text-ink-light backdrop-blur transition-colors hover:border-ink-light"
+                className="inline-flex h-12 items-center justify-center whitespace-nowrap border border-hairline-strong bg-canvas/60 px-4 text-sm sm:px-6 font-medium text-ink-light backdrop-blur transition-colors hover:border-ink-light"
               >
                 Get in touch
               </a>

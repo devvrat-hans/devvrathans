@@ -65,7 +65,7 @@ const beyond = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="divider py-24 sm:py-32">
+    <section id="skills" className="divider py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader
           index="04"
@@ -80,7 +80,7 @@ export default function Skills() {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
           variants={stagger(0.06)}
-          className="mt-14 border-t border-hairline-strong"
+          className="mt-10 sm:mt-14 border-t border-hairline-strong"
         >
           {skillCategories.map((cat, i) => (
             <motion.li

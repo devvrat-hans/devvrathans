@@ -27,7 +27,7 @@ const allLink =
 /** Latest posts and recent notes on /me, side by side. */
 export default function Writing({ posts, notes }: { posts: PostSummary[]; notes: NoteRow[] }) {
   return (
-    <section id="writing" className="divider py-24 sm:py-32">
+    <section id="writing" className="divider py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader
           index="03"
@@ -36,7 +36,7 @@ export default function Writing({ posts, notes }: { posts: PostSummary[]; notes:
           description="Longer posts when something is worth explaining properly, and shorter notes from Notion for everything I'm figuring out in between."
         />
 
-        <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10">
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10">
           {/* Posts */}
           <div>
             <div className="flex items-baseline justify-between gap-4 border-b border-hairline-strong pb-4">

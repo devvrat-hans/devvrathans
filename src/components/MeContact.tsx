@@ -19,7 +19,7 @@ const rows = [
 /** Contact block for /me: the Aback address instead of the portfolio one. */
 export default function MeContact() {
   return (
-    <section id="say-hi" className="divider relative overflow-hidden py-24 sm:py-32">
+    <section id="say-hi" className="divider relative overflow-hidden py-16 sm:py-24 lg:py-28">
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-[radial-gradient(ellipse_60%_70%_at_50%_100%,color-mix(in_srgb,var(--color-accent)_10%,transparent),transparent_70%)]"
         aria-hidden="true"
@@ -38,7 +38,7 @@ export default function MeContact() {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
           variants={stagger(0.08, 0.05)}
-          className="mt-14 grid grid-cols-1 gap-px border border-hairline bg-hairline lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]"
+          className="mt-10 sm:mt-14 grid grid-cols-1 gap-px border border-hairline bg-hairline lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]"
         >
           <motion.div variants={fadeUp} transition={{ duration: 0.45 }} className="flex flex-col bg-canvas p-6 sm:p-10">
             <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-mute">

@@ -20,7 +20,7 @@ export default function AbackProducts() {
   const soon = PRODUCTS.filter((p) => p.status === "soon");
 
   return (
-    <section id="products" className="divider py-24 sm:py-32">
+    <section id="products" className="divider py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader
           index="02"
@@ -51,7 +51,7 @@ export default function AbackProducts() {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
           variants={stagger(0.08)}
-          className="mt-14 grid grid-cols-1 gap-px border border-hairline bg-hairline md:grid-cols-2"
+          className="mt-10 sm:mt-14 grid grid-cols-1 gap-px border border-hairline bg-hairline md:grid-cols-2"
         >
           {live.map((p) => (
             <ProductCard key={p.name} product={p} />

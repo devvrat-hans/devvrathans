@@ -318,7 +318,7 @@ export default function GitHubActivity() {
   }, [contributions, data?.total?.lastYear]);
 
   return (
-    <section id="activity" className="divider py-24 sm:py-32">
+    <section id="activity" className="divider py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader
           index="05"
@@ -346,7 +346,7 @@ export default function GitHubActivity() {
           viewport={{ once: true, margin: "-50px" }}
           variants={fadeUp}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="mt-14 border border-hairline bg-canvas-soft p-5 sm:p-8 card-elevated"
+          className="mt-10 sm:mt-14 border border-hairline bg-canvas-soft p-5 sm:p-8 card-elevated"
         >
           {/* Key Metrics */}
           <dl className="-mx-5 -mt-5 mb-8 grid grid-cols-2 border-b border-hairline sm:-mx-8 sm:-mt-8 sm:grid-cols-4">

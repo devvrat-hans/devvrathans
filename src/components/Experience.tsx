@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowUpRight, FileText } from "lucide-react";
+import { ArrowUpRight, ChevronDown, FileText } from "lucide-react";
 import { SectionHeader, fadeUp, stagger } from "./Section";
 import AbackLinks from "./AbackLinks";
 
@@ -72,8 +73,11 @@ const experiences: ExperienceItem[] = [
 ];
 
 export default function Experience() {
+  // Phones show the latest role in full and fold the older ones, so the page stays scannable.
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+
   return (
-    <section id="experience" className="divider py-24 sm:py-32">
+    <section id="experience" className="divider py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader
           index="02"
@@ -98,14 +102,14 @@ export default function Experience() {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
           variants={stagger(0.1)}
-          className="mt-14 border-t border-hairline-strong"
+          className="mt-10 sm:mt-14 border-t border-hairline-strong"
         >
           {experiences.map((exp, i) => (
             <motion.li
               key={exp.company}
               variants={fadeUp}
               transition={{ duration: 0.45 }}
-              className="group relative grid grid-cols-1 gap-5 border-b border-hairline py-8 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-10 md:py-10"
+              className="group relative grid grid-cols-1 gap-3 border-b border-hairline py-7 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-10 md:py-10"
             >
               {/* Accent tick on the leading edge of the row on hover */}
               <span
@@ -118,7 +122,7 @@ export default function Experience() {
                 <div className="mt-1 flex items-center gap-2 text-xs text-mute">
                   {exp.duration}
                   {i === 0 && (
-                    <span className="border border-accent/40 px-1.5 py-px font-mono text-[10px] uppercase tracking-wider text-accent">
+                    <span className="border border-accent/40 px-1.5 py-px font-mono text-[11px] uppercase tracking-wider text-accent">
                       Latest
                     </span>
                   )}
@@ -134,7 +138,22 @@ export default function Experience() {
                   <AbackLinks text={exp.company} />
                 </p>
 
-                <ul className="mt-5 space-y-2.5">
+                {i > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setOpen((o) => ({ ...o, [exp.company]: !o[exp.company] }))}
+                    aria-expanded={Boolean(open[exp.company])}
+                    aria-controls={`role-${i}`}
+                    className="-mb-2 mt-1 inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-medium text-ink-light md:hidden"
+                  >
+                    {open[exp.company] ? "Hide details" : "Show details"}
+                    <span className="sr-only"> for {exp.company}</span>
+                    <ChevronDown size={14} className={`text-mute transition-transform ${open[exp.company] ? "rotate-180" : ""}`} aria-hidden="true" />
+                  </button>
+                )}
+
+                <div id={`role-${i}`} className={i > 0 && !open[exp.company] ? "hidden md:block" : ""}>
+                <ul className="mt-4 space-y-2.5 md:mt-5">
                   {exp.highlights.map((h) => (
                     <li key={h} className="flex items-start gap-3 text-[15px] leading-relaxed text-body">
                       <span aria-hidden="true" className="mt-[10px] h-1 w-1 shrink-0 bg-accent" />
@@ -152,6 +171,7 @@ export default function Experience() {
                     </li>
                   ))}
                 </ul>
+                </div>
               </article>
             </motion.li>
           ))}

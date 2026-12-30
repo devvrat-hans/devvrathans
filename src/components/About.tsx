@@ -49,7 +49,7 @@ function NowCard() {
     { k: "Open to", v: "SWE and AI engineering roles" },
   ];
   return (
-    <div className="w-full shrink-0 border border-hairline bg-canvas-soft p-5 card-elevated md:w-[23rem]">
+    <div className="w-full shrink-0 border border-hairline bg-canvas-soft p-5 card-elevated lg:w-[23rem]">
       <div className="flex items-center justify-between text-[13px]">
         <span className="flex items-center gap-2 font-medium text-ink-light">
           <span className="h-1.5 w-1.5 bg-status" aria-hidden="true" />
@@ -71,7 +71,7 @@ function NowCard() {
 
 export default function About() {
   return (
-    <section id="about" className="divider py-24 sm:py-32">
+    <section id="about" className="divider py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader
           index="01"
@@ -87,6 +87,7 @@ export default function About() {
             </>
           }
           aside={<NowCard />}
+          wideAside
         />
 
         {/* Stats: one bordered strip, divided, calmer than four floating cards */}
@@ -95,7 +96,7 @@ export default function About() {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
           variants={stagger(0.08)}
-          className="mt-14 grid grid-cols-2 overflow-hidden border border-hairline bg-canvas-soft card-elevated lg:grid-cols-4"
+          className="mt-10 sm:mt-14 grid grid-cols-2 overflow-hidden border border-hairline bg-canvas-soft card-elevated lg:grid-cols-4"
         >
           {stats.map((stat, i) => (
             <motion.div

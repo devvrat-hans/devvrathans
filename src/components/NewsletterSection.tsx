@@ -14,7 +14,7 @@ export const NEWSLETTER_POINTS = [
 /** Newsletter block for /me. The /newsletter page uses the same form and points. */
 export default function NewsletterSection() {
   return (
-    <section id="newsletter" className="divider relative overflow-hidden py-24 sm:py-32">
+    <section id="newsletter" className="divider relative overflow-hidden py-16 sm:py-24 lg:py-28">
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-[60%] bg-[radial-gradient(ellipse_55%_60%_at_50%_0%,color-mix(in_srgb,var(--color-accent)_9%,transparent),transparent_70%)]"
         aria-hidden="true"
@@ -32,7 +32,7 @@ export default function NewsletterSection() {
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
           variants={stagger(0.08, 0.05)}
-          className="mt-14 grid grid-cols-1 gap-px border border-hairline bg-hairline lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
+          className="mt-10 sm:mt-14 grid grid-cols-1 gap-px border border-hairline bg-hairline lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
         >
           <motion.div variants={fadeUp} transition={{ duration: 0.45 }} className="flex flex-col justify-center bg-canvas p-6 sm:p-10">
             <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-wider text-mute">

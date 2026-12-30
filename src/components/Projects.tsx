@@ -171,14 +171,6 @@ const projects: Project[] = [
     link: "https://zerowastegujarat.com",
   },
   {
-    name: "Vardhaman Agencies",
-    description: "B2B/B2C website for a packaging-solutions business serving customers across India.",
-    highlights: ["Product-focused interfaces with search and quotation workflows", "Modular React.js components with mobile-friendly layouts"],
-    tags: ["React.js", "B2B", "E-Commerce"],
-    categories: ["web"],
-    link: "https://vardhamanagencies.in",
-  },
-  {
     name: "IITGN Chess Website",
     description: "Official web platform for the IIT Gandhinagar chess community.",
     highlights: ["Event listings, competition registration, gallery management", "Interactive forms and dynamic event updates"],
@@ -241,7 +233,7 @@ export default function Projects() {
   const visibleOthers = expanded ? others : others.slice(0, COLLAPSED_COUNT);
 
   return (
-    <section id="projects" className="divider py-24 sm:py-32">
+    <section id="projects" className="divider py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader
           index="03"
@@ -268,7 +260,7 @@ export default function Projects() {
           whileInView="visible"
           viewport={{ once: true }}
           variants={fadeUp}
-          className="no-scrollbar -mx-6 mt-12 overflow-x-auto px-6"
+          className="scroll-fade no-scrollbar -mx-6 mt-8 overflow-x-auto pl-6 pr-16 sm:mt-12 sm:pr-6"
         >
           <div role="tablist" aria-label="Filter projects" className="inline-flex border border-hairline">
             <LayoutGroup id="project-filters">
@@ -280,7 +272,7 @@ export default function Projects() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setFilter(f.id)}
-                    className={`relative whitespace-nowrap px-4 py-2.5 text-[13px] font-medium transition-colors cursor-pointer ${
+                    className={`relative min-h-11 whitespace-nowrap px-4 py-2.5 text-[13px] font-medium transition-colors cursor-pointer ${
                       i > 0 ? "border-l border-hairline" : ""
                     } ${active ? "text-on-primary" : "text-body hover:bg-canvas-soft hover:text-ink-light"}`}
                   >
@@ -293,7 +285,7 @@ export default function Projects() {
                     )}
                     <span className="relative">
                       {f.label}
-                      <span className={`ml-2 font-mono text-[10px] ${active ? "opacity-60" : "text-mute"}`}>
+                      <span className={`ml-2 font-mono text-[11px] ${active ? "opacity-60" : "text-mute"}`}>
                         {String(counts[f.id] ?? 0).padStart(2, "0")}
                       </span>
                     </span>
@@ -321,7 +313,7 @@ export default function Projects() {
               </motion.div>
 
               {/* More projects */}
-              <div className="mt-20 flex items-baseline justify-between gap-4 border-b border-hairline-strong pb-4">
+              <div className="mt-14 flex items-baseline sm:mt-20 justify-between gap-4 border-b border-hairline-strong pb-4">
                 <h3 className="text-xl font-semibold tracking-[-0.02em] text-ink-light">More projects</h3>
                 <span className="font-mono text-xs text-mute">{String(others.length).padStart(2, "0")} entries</span>
               </div>
@@ -375,7 +367,7 @@ function ProjectLinks({ project, size = 14 }: { project: Project; size?: number 
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${project.name} source on GitHub`}
-          className="flex h-8 w-8 items-center justify-center text-mute transition-colors hover:bg-canvas-soft-2 hover:text-ink-light"
+          className="flex h-10 w-10 items-center justify-center text-mute sm:h-9 sm:w-9 transition-colors hover:bg-canvas-soft-2 hover:text-ink-light"
         >
           <GithubIcon size={size} />
         </a>
@@ -386,7 +378,7 @@ function ProjectLinks({ project, size = 14 }: { project: Project; size?: number 
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Visit ${project.name} live site`}
-          className="flex h-8 w-8 items-center justify-center text-mute transition-colors hover:bg-canvas-soft-2 hover:text-accent"
+          className="flex h-10 w-10 items-center justify-center text-mute sm:h-9 sm:w-9 transition-colors hover:bg-canvas-soft-2 hover:text-accent"
         >
           <ArrowUpRight size={size + 2} />
         </a>
@@ -426,7 +418,7 @@ function FeaturedCard({
       {!showPreview && Icon && (
         <span
           aria-hidden="true"
-          className="mb-6 flex h-10 w-10 shrink-0 items-center justify-center border border-hairline text-body transition-colors group-hover:border-hairline-strong group-hover:text-accent"
+          className="mb-6 hidden h-10 w-10 shrink-0 items-center justify-center border border-hairline text-body sm:flex transition-colors group-hover:border-hairline-strong group-hover:text-accent"
         >
           <Icon size={17} />
         </span>
@@ -435,7 +427,7 @@ function FeaturedCard({
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           {project.award && (
-            <span className="mb-3 inline-flex items-center gap-1.5 border border-accent/40 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-accent">
+            <span className="mb-3 inline-flex items-center gap-1.5 border border-accent/40 px-2 py-1 font-mono text-[11px] uppercase tracking-wide text-accent">
               <Trophy size={10} aria-hidden="true" />
               {project.award}
             </span>
@@ -449,17 +441,17 @@ function FeaturedCard({
               project.name
             )}
           </h3>
-          {project.link && <p className="mt-1 font-mono text-[11px] text-mute">{displayUrl(project.link)}</p>}
+          {project.link && <p className="mt-1 font-mono text-xs text-mute">{displayUrl(project.link)}</p>}
         </div>
         <ProjectLinks project={project} />
       </header>
 
-      <p className="mt-3 text-[15px] leading-relaxed text-body">{project.description}</p>
+      <p className="mt-3 text-[15px] leading-relaxed text-ink-light/85">{project.description}</p>
 
       <ul className="mt-5 space-y-2">
         {project.highlights.slice(0, large ? 3 : 2).map((h) => (
-          <li key={h} className="flex items-start gap-3 text-[13px] leading-relaxed text-mute">
-            <span aria-hidden="true" className="mt-[8px] h-1 w-1 shrink-0 bg-accent" />
+          <li key={h} className="flex items-start gap-3 text-sm leading-relaxed text-body">
+            <span aria-hidden="true" className="mt-[9px] h-1 w-1 shrink-0 bg-accent" />
             {h}
           </li>
         ))}
@@ -467,7 +459,7 @@ function FeaturedCard({
 
       <ul className="mt-auto flex flex-wrap gap-1.5 pt-6" aria-label="Technologies">
         {project.tags.map((tag) => (
-          <li key={tag} className="border border-hairline px-2 py-0.5 font-mono text-[10px] text-body">
+          <li key={tag} className="border border-hairline px-2 py-0.5 font-mono text-[11px] text-body">
             {tag}
           </li>
         ))}
@@ -486,9 +478,9 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -4 }}
       transition={{ duration: 0.25 }}
-      className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 py-5 transition-colors hover:bg-canvas-soft sm:grid-cols-[3rem_minmax(0,14rem)_minmax(0,1fr)_auto] sm:items-center sm:px-2"
+      className="group relative grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1.5 py-5 transition-colors hover:bg-canvas-soft sm:grid-cols-[3rem_minmax(0,14rem)_minmax(0,1fr)_auto] sm:items-center sm:px-2"
     >
-      <span className="pt-0.5 font-mono text-xs text-mute sm:pt-0">{String(index).padStart(2, "0")}</span>
+      <span className="hidden font-mono text-xs text-mute sm:block">{String(index).padStart(2, "0")}</span>
       <div className="min-w-0">
         <h4 className="text-[15px] font-semibold text-ink-light transition-colors group-hover:text-accent">
           {primary ? (
@@ -499,15 +491,15 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             project.name
           )}
         </h4>
-        <p className="mt-0.5 truncate font-mono text-[11px] text-mute">
+        <p className="mt-0.5 truncate font-mono text-xs text-mute">
           {project.link ? displayUrl(project.link) : "github.com/devvrat-hans"}
         </p>
       </div>
-      <div className="col-start-2 min-w-0 sm:col-start-auto">
+      <div className="col-span-2 min-w-0 sm:col-span-1">
         <p className="text-sm leading-relaxed text-body">{project.description}</p>
-        <p className="mt-1.5 font-mono text-[10px] text-mute">{project.tags.join(" · ")}</p>
+        <p className="mt-1.5 font-mono text-[11px] text-mute">{project.tags.join(" · ")}</p>
       </div>
-      <div className="col-start-3 row-start-1 sm:col-start-auto sm:row-start-auto">
+      <div className="col-start-2 row-start-1 sm:col-start-auto sm:row-start-auto">
         <ProjectLinks project={project} size={13} />
       </div>
     </motion.li>

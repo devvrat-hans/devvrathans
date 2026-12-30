@@ -21,6 +21,7 @@ export function SectionHeader({
   description,
   align = "left",
   aside,
+  wideAside = false,
 }: {
   index: string;
   eyebrow: string;
@@ -28,6 +29,8 @@ export function SectionHeader({
   description?: ReactNode;
   align?: "left" | "center";
   aside?: ReactNode;
+  /** The aside is a card, not a button: keep it under the text until there is room for both. */
+  wideAside?: boolean;
 }) {
   const centered = align === "center";
   return (
@@ -37,7 +40,7 @@ export function SectionHeader({
       viewport={{ once: true, margin: "-80px" }}
       variants={fadeUp}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`flex flex-col gap-6 ${centered ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"}`}
+      className={`flex flex-col gap-6 ${centered ? "items-center text-center" : wideAside ? "lg:flex-row lg:items-end lg:justify-between lg:gap-10" : "md:flex-row md:items-end md:justify-between"}`}
     >
       <div className={centered ? "flex flex-col items-center" : ""}>
         <span className="inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.16em] text-mute">
@@ -45,11 +48,11 @@ export function SectionHeader({
           <span className="h-px w-6 bg-hairline-strong" aria-hidden="true" />
           {eyebrow}
         </span>
-        <h2 className="mt-5 text-[2.25rem] font-semibold leading-[1.05] tracking-[-0.045em] text-ink-light text-balance sm:text-[3.25rem]">
+        <h2 className="mt-4 text-[2rem] font-semibold leading-[1.05] tracking-[-0.045em] text-ink-light text-balance sm:mt-5 sm:text-[3.25rem]">
           {title}
         </h2>
         {description && (
-          <p className={`mt-5 max-w-2xl text-[17px] leading-[1.65] text-body text-pretty sm:text-lg ${centered ? "mx-auto" : ""}`}>
+          <p className={`mt-4 max-w-2xl text-base leading-[1.65] sm:mt-5 text-body text-pretty sm:text-lg ${centered ? "mx-auto" : ""}`}>
             {description}
           </p>
         )}

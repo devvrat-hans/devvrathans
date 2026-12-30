@@ -29,9 +29,9 @@ export default function Footer() {
 
   return (
     <footer className="divider bg-canvas">
-      <div className="mx-auto max-w-6xl px-6 py-14">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
+      <div className="mx-auto max-w-6xl px-6 py-12 sm:py-14">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="col-span-2 sm:col-span-1">
             <Link href={home} className="inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-ink-light">
               <LogoMark />
               Devvrat Hans
@@ -49,7 +49,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${label} (opens in a new tab)`}
-                  className="flex h-9 w-9 items-center justify-center border border-hairline text-body transition-colors hover:border-hairline-strong hover:text-ink-light"
+                  className="flex h-11 w-11 items-center justify-center border sm:h-10 sm:w-10 border-hairline text-body transition-colors hover:border-hairline-strong hover:text-ink-light"
                 >
                   <Icon size={14} />
                 </a>
@@ -96,11 +96,11 @@ export default function Footer() {
             </>
           )}
 
-          <FooterColumn title="Get in touch">
-            <a href={`mailto:${email}`} className="break-all text-sm text-body transition-colors hover:text-ink-light">
+          <FooterColumn title="Get in touch" className="col-span-2 sm:col-span-1">
+            <a href={`mailto:${email}`} className="inline-flex min-h-9 items-center break-all text-sm text-body transition-colors hover:text-ink-light">
               {email}
             </a>
-            <span className="text-sm text-mute">Gandhinagar, India</span>
+            <span className="inline-flex min-h-9 items-center text-sm text-mute">Gandhinagar, India</span>
           </FooterColumn>
         </div>
 
@@ -112,7 +112,7 @@ export default function Footer() {
             </p>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="group inline-flex items-center gap-1.5 transition-colors hover:text-ink-light cursor-pointer"
+              className="group inline-flex min-h-9 items-center gap-1.5 transition-colors hover:text-ink-light cursor-pointer"
             >
               <ArrowUp size={12} className="transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />
               back to top
@@ -219,11 +219,11 @@ function Wordmark() {
   );
 }
 
-function FooterColumn({ title, children }: { title: string; children: React.ReactNode }) {
+function FooterColumn({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
   return (
-    <div>
+    <div className={className}>
       <h2 className="text-xs font-medium uppercase tracking-[0.16em] text-mute">{title}</h2>
-      <div className="mt-4 flex flex-col gap-2.5">{children}</div>
+      <div className="mt-3 flex flex-col">{children}</div>
     </div>
   );
 }
@@ -234,7 +234,7 @@ function FooterLink({ href, children }: { href: string; children: React.ReactNod
     <Link
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="group inline-flex w-fit items-center gap-1 text-sm text-body transition-colors hover:text-ink-light"
+      className="group inline-flex min-h-9 w-fit items-center gap-1 text-sm text-body transition-colors hover:text-ink-light"
     >
       {children}
       {external && <ArrowUpRight size={12} className="opacity-50 group-hover:opacity-100" />}

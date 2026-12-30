@@ -18,7 +18,7 @@ export default function Journey() {
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
 
   return (
-    <section id="journey" className="divider py-24 sm:py-32">
+    <section id="journey" className="divider py-16 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader
           index="01"

@@ -372,6 +372,14 @@ body {
   opacity: 1;
 }
 
+/* Fades the trailing edge of a sideways-scrolling row on phones, so it reads as scrollable */
+@media (max-width: 639px) {
+  .scroll-fade {
+    mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 4rem), transparent);
+  }
+}
+
 /* Hide scrollbars on horizontal chip rows */
 .no-scrollbar {
   scrollbar-width: none;
